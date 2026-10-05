@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Get started with rtprep</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Get started with rtprep</h1>
+
+
+
+<p>Every response time analysis makes an exclusion decision before the
+model is fitted, and most inherit it. The 200 ms and 3 s cutoffs come
+from the last paper, the ±2.5 SD criterion from the field. What that
+decision does to the parameters is invisible in the data you have,
+because the contaminants are not labelled. <code>rtprep</code> addresses
+both halves of that problem. It gives the screening rules one interface,
+so that alternatives can be compared instead of assumed, and it
+generates data with the contaminants labelled, so that a pipeline can be
+tested instead of trusted.</p>
+<p>This vignette walks the whole chain once, inside a dplyr pipeline:
+screen, filter, aggregate, estimate, and then check the result against
+the truth.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(rtprep)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code></pre></div>
+<div id="the-data" class="section level2">
+<h2>The data</h2>
+<p><code>rt_example</code> holds four participants, two conditions, and
+100 trials per cell. It was generated by <code>r_contaminated()</code>,
+so every trial carries two columns a real data set cannot: whether it
+was a contaminant, and which process produced it.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">head</span>(rt_example)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="co">#&gt;   id condition trial    rt response contaminant process true_drift contam_rate</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; 1 p1      easy     1 0.590        1       FALSE   clean      1.615        0.02</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt; 2 p1      easy     2 0.408        1       FALSE   clean      1.615        0.02</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt; 3 p1      easy     3 1.334        1       FALSE   clean      1.615        0.02</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt; 4 p1      easy     4 0.563        1       FALSE   clean      1.615        0.02</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; 5 p1      easy     5 0.574        0       FALSE   clean      1.615        0.02</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt; 6 p1      easy     6 0.665        1       FALSE   clean      1.615        0.02</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a>rt_example <span class="sc">|&gt;</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a>  <span class="fu">count</span>(id, contam_rate, contaminant) <span class="sc">|&gt;</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a>  <span class="fu">filter</span>(contaminant)</span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt;   id contam_rate contaminant  n</span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt; 1 p1        0.02        TRUE  6</span></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt; 2 p2        0.05        TRUE 10</span></span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="co">#&gt; 3 p3        0.10        TRUE 18</span></span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a><span class="co">#&gt; 4 p4        0.15        TRUE 26</span></span></code></pre></div>
+<p>The participants contaminate at different rates, from 2% to 15%. That
+is deliberate. The question a preprocessing pipeline has to answer is
+not only whether it removes contaminants on average, but whether the
+error it leaves behind depends on how much each participant
+contaminated. We come back to that at the end.</p>
+</div>
+<div id="screening" class="section level2">
+<h2>Screening</h2>
+<p>A rule is a constructor that holds parameters;
+<code>rt_screen()</code> applies it. Whatever the rule, the result is
+one row per trial with the same four columns: the keep decision, the
+probability that the trial came from the decision process, the rule’s
+label, and the reason for a flag.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>screened <span class="ot">&lt;-</span> rt_example <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">rt_screen</span>(rt, <span class="fu">rule_sd</span>(<span class="fl">2.5</span>)), <span class="at">.by =</span> <span class="fu">c</span>(id, condition))</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="fu">head</span>(screened)</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt;   id condition trial    rt response contaminant process true_drift contam_rate</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt; 1 p1      easy     1 0.590        1       FALSE   clean      1.615        0.02</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt; 2 p1      easy     2 0.408        1       FALSE   clean      1.615        0.02</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt; 3 p1      easy     3 1.334        1       FALSE   clean      1.615        0.02</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt; 4 p1      easy     4 0.563        1       FALSE   clean      1.615        0.02</span></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt; 5 p1      easy     5 0.574        0       FALSE   clean      1.615        0.02</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt; 6 p1      easy     6 0.665        1       FALSE   clean      1.615        0.02</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt;   .keep .prob             .rule  .reason</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt; 1  TRUE     1 sd(2.5, mean, sd)     &lt;NA&gt;</span></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt; 2  TRUE     1 sd(2.5, mean, sd)     &lt;NA&gt;</span></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt; 3 FALSE     0 sd(2.5, mean, sd) too_slow</span></span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt; 4  TRUE     1 sd(2.5, mean, sd)     &lt;NA&gt;</span></span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt; 5  TRUE     1 sd(2.5, mean, sd)     &lt;NA&gt;</span></span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co">#&gt; 6  TRUE     1 sd(2.5, mean, sd)     &lt;NA&gt;</span></span></code></pre></div>
+<p>The unnamed <code>mutate()</code> splices the four columns in, and
+<code>.by</code> fits the rule within each participant and condition.
+The rule could have been anything else in the roster with no change to
+the lines around it. Absolute cutoffs, the median absolute deviation
+criterion, the recursive criteria of Van Selst and Jolicoeur (1994), and
+the contaminant mixture of Ratcliff and Tuerlinckx (2002) all come back
+in this shape:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">rule_cutoff</span>(<span class="fl">0.18</span>, <span class="dv">3</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">#&gt; &lt;rtprep rule&gt; cutoff(0.18, 3) </span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt;  Exclude trials outside [0.18, 3] seconds (bounds inclusive).</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="fu">rule_mad</span>(<span class="fl">2.5</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; &lt;rtprep rule&gt; sd(2.5, median, mad) </span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt;  Exclude trials more than 2.5 x mad from the median, computed per group.</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="fu">rule_recursive</span>(<span class="st">&quot;modified&quot;</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt; &lt;rtprep rule&gt; recursive(modified) </span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt;  Van Selst &amp; Jolicoeur (1994) modified recursive criterion, iterated.</span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="fu">rule_mixture</span>(<span class="st">&quot;lognormal&quot;</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt; &lt;rtprep rule&gt; mixture(lognormal) </span></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt;  Flag trials by their posterior probability under a uniform-contaminant / lognormal mixture.</span></span></code></pre></div>
+<p>Filtering is one more verb. <code>rt_keep()</code> returns the keep
+column alone and says once how many trials it dropped, so the exclusion
+count sits next to the exclusion rather than being reconstructed later.
+Pass <code>.by</code> to <code>rt_keep()</code> rather than to
+<code>filter()</code>, as a list of the grouping columns, because inside
+<code>filter()</code> there is no tidy selection and
+<code>c(id, condition)</code> would concatenate them. The keep vector is
+the same either way, and the count then covers the whole data set in one
+line.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>clean <span class="ot">&lt;-</span> rt_example <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">rt_keep</span>(rt, <span class="fu">rule_sd</span>(<span class="fl">2.5</span>), <span class="at">.by =</span> <span class="fu">list</span>(id, condition)))</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt; sd(2.5, mean, sd): dropped 26 of 800 trials (3.2%)</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="fu">nrow</span>(clean)</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt; [1] 774</span></span></code></pre></div>
+<p>The per-cell diagnostics, which <code>mutate()</code> would strip
+from the attribute, come from <code>screen_fits()</code>:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>rt_example <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>  <span class="fu">reframe</span>(<span class="fu">screen_fits</span>(rt, <span class="fu">rule_sd</span>(<span class="fl">2.5</span>)), <span class="at">.by =</span> <span class="fu">c</span>(id, condition)) <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  <span class="fu">select</span>(id, condition, n_trials, n_dropped, prop_dropped, lower, upper)</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt;   id condition n_trials n_dropped prop_dropped        lower    upper</span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt; 1 p1      easy      100         4         0.04  0.001490163 1.259977</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt; 2 p1      hard      100         2         0.02  0.052523638 1.097803</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt; 3 p2      easy      100         2         0.02  0.088801179 1.049293</span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt; 4 p2      hard      100         4         0.04 -0.160110325 1.472380</span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt; 5 p3      easy      100         4         0.04 -0.273151826 1.521747</span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt; 6 p3      hard      100         2         0.02 -0.167324763 1.449914</span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt; 7 p4      easy      100         3         0.03 -0.359058484 1.611060</span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt; 8 p4      hard      100         5         0.05 -0.092933241 1.310280</span></span></code></pre></div>
+</div>
+<div id="did-the-rule-remove-what-you-think-it-removed" class="section level2">
+<h2>Did the rule remove what you think it removed?</h2>
+<p>With real data the story ends here. With generated data it does not,
+and this is the point of generating any. The rule’s decisions can be set
+against the truth:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>screened <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>    <span class="at">sensitivity =</span> <span class="fu">mean</span>(<span class="sc">!</span>.keep[contaminant]),</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>    <span class="at">specificity =</span> <span class="fu">mean</span>(.keep[<span class="sc">!</span>contaminant]),</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>    <span class="at">.by =</span> id</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>  )</span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt;   id sensitivity specificity</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt; 1 p1   0.3333333   0.9793814</span></span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt; 2 p2   0.2000000   0.9789474</span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt; 3 p3   0.3333333   1.0000000</span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt; 4 p4   0.1923077   0.9827586</span></span></code></pre></div>
+<p>The ±2.5 SD criterion finds roughly a fifth to a third of each
+participant’s contaminants and keeps about 98% of the genuine trials.
+Which contaminants it finds depends on where they sit relative to the
+clean response time distribution, and splitting the hits by process
+shows that directly:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>screened <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  <span class="fu">filter</span>(contaminant) <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">found =</span> <span class="fu">mean</span>(<span class="sc">!</span>.keep), <span class="at">n =</span> <span class="fu">n</span>(), <span class="at">.by =</span> process)</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt;           process     found  n</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt; 1 informationless 0.0500000 20</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt; 2           delay 0.7368421 19</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt; 3    leading_edge 0.0000000 21</span></span></code></pre></div>
+<p>The delayed start-ups sit in the upper tail, where a symmetric
+criterion around the mean reaches them. The anticipations sit at the
+leading edge, which in a right-skewed distribution is well inside 2.5
+standard deviations of the mean, so the same criterion removes none of
+them. The informationless responses overlap the clean core by
+construction, and a rule that reads only response times catches almost
+none of them, here 1 of 20. A rule’s hit rate is a property of the
+contaminant’s location, not of the rule alone.</p>
+</div>
+<div id="aggregation-and-estimation" class="section level2">
+<h2>Aggregation and estimation</h2>
+<p>Screening decides which trials survive; aggregation decides what the
+survivors are summarised as. <code>rt_summary()</code> returns the
+inputs the EZ-diffusion equations need, and <code>ez_ddm()</code>
+inverts them into drift, bound, and non-decision time. Both take vectors
+and return one row, so they fit the same grammar:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>estimates <span class="ot">&lt;-</span> clean <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>  <span class="fu">reframe</span>(<span class="fu">rt_summary</span>(rt, response), <span class="at">.by =</span> <span class="fu">c</span>(id, condition)) <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">ez_ddm</span>(mean_rt, var_rt, n_upper <span class="sc">/</span> n_trials, n_trials))</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>estimates <span class="sc">|&gt;</span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>  <span class="fu">select</span>(id, condition, n_trials, drift, bound, ndt)</span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="co">#&gt;   id condition n_trials    drift     bound       ndt</span></span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="co">#&gt; 1 p1      easy       96 1.603160 1.0519220 0.3686653</span></span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="co">#&gt; 2 p1      hard       98 1.149562 0.9795129 0.3410422</span></span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co">#&gt; 3 p2      easy       98 1.801162 1.0424950 0.3421352</span></span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="co">#&gt; 4 p2      hard       96 1.666531 1.2269532 0.3235057</span></span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="co">#&gt; 5 p3      easy       96 1.983975 1.2086318 0.3088695</span></span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="co">#&gt; 6 p3      hard       98 1.430030 1.1963321 0.3193125</span></span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a><span class="co">#&gt; 7 p4      easy       97 1.820633 1.4027536 0.2418490</span></span>
+<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a><span class="co">#&gt; 8 p4      hard       95 1.851720 1.1557183 0.3145477</span></span></code></pre></div>
+<p><code>rt_summary()</code> has a <code>method</code> argument for the
+robust (median and IQR) and mixture-based moments, which act on the same
+trials without removing any; <code>?rt_summary</code> documents them,
+and the aggregation article on the package website puts the routes side
+by side.</p>
+</div>
+<div id="does-the-error-track-the-contamination-rate" class="section level2">
+<h2>Does the error track the contamination rate?</h2>
+<p>The participants differ in how much they contaminated, and the data
+carry the drift each cell was generated from. Setting the two side by
+side shows what a screen leaves behind:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>truth <span class="ot">&lt;-</span> rt_example <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>  <span class="fu">distinct</span>(id, condition, true_drift, contam_rate)</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>no_screen <span class="ot">&lt;-</span> rt_example <span class="sc">|&gt;</span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>  <span class="fu">reframe</span>(<span class="fu">rt_summary</span>(rt, response), <span class="at">.by =</span> <span class="fu">c</span>(id, condition)) <span class="sc">|&gt;</span></span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">ez_ddm</span>(mean_rt, var_rt, n_upper <span class="sc">/</span> n_trials, n_trials)) <span class="sc">|&gt;</span></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a>  <span class="fu">select</span>(id, condition, <span class="at">drift_none =</span> drift)</span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a>estimates <span class="sc">|&gt;</span></span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a>  <span class="fu">select</span>(id, condition, <span class="at">drift_sd =</span> drift) <span class="sc">|&gt;</span></span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a>  <span class="fu">left_join</span>(no_screen, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">&quot;id&quot;</span>, <span class="st">&quot;condition&quot;</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a>  <span class="fu">left_join</span>(truth, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">&quot;id&quot;</span>, <span class="st">&quot;condition&quot;</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a>    <span class="at">error_none =</span> drift_none <span class="sc">-</span> true_drift,</span>
+<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a>    <span class="at">error_sd =</span> drift_sd <span class="sc">-</span> true_drift</span>
+<span id="cb10-16"><a href="#cb10-16" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb10-17"><a href="#cb10-17" tabindex="-1"></a>  <span class="fu">select</span>(id, condition, contam_rate, true_drift, error_none, error_sd) <span class="sc">|&gt;</span></span>
+<span id="cb10-18"><a href="#cb10-18" tabindex="-1"></a>  <span class="fu">arrange</span>(contam_rate, condition)</span>
+<span id="cb10-19"><a href="#cb10-19" tabindex="-1"></a><span class="co">#&gt;   id condition contam_rate true_drift  error_none     error_sd</span></span>
+<span id="cb10-20"><a href="#cb10-20" tabindex="-1"></a><span class="co">#&gt; 1 p1      hard        0.02      1.275 -0.24942309 -0.125437560</span></span>
+<span id="cb10-21"><a href="#cb10-21" tabindex="-1"></a><span class="co">#&gt; 2 p1      easy        0.02      1.615 -0.24452286 -0.011840246</span></span>
+<span id="cb10-22"><a href="#cb10-22" tabindex="-1"></a><span class="co">#&gt; 3 p2      hard        0.05      1.425 -0.04425564  0.241531380</span></span>
+<span id="cb10-23"><a href="#cb10-23" tabindex="-1"></a><span class="co">#&gt; 4 p2      easy        0.05      1.805 -0.18088400 -0.003838382</span></span>
+<span id="cb10-24"><a href="#cb10-24" tabindex="-1"></a><span class="co">#&gt; 5 p3      hard        0.10      1.575 -0.40770719 -0.144970326</span></span>
+<span id="cb10-25"><a href="#cb10-25" tabindex="-1"></a><span class="co">#&gt; 6 p3      easy        0.10      1.995 -0.58442080 -0.011024995</span></span>
+<span id="cb10-26"><a href="#cb10-26" tabindex="-1"></a><span class="co">#&gt; 7 p4      hard        0.15      1.800 -0.31071874  0.051719529</span></span>
+<span id="cb10-27"><a href="#cb10-27" tabindex="-1"></a><span class="co">#&gt; 8 p4      easy        0.15      2.280 -0.83510245 -0.459367027</span></span></code></pre></div>
+<p>Without preprocessing every cell’s drift is underestimated, and the
+two largest errors belong to the two participants who contaminated most.
+Screening moves every cell, mostly toward the truth, but the heaviest
+contaminator’s easy condition stays well below it. Four participants
+with 100 trials per cell cannot separate the rate’s effect from sampling
+error, and this vignette does not try to. Whether a participant’s error
+tracks their own contamination rate needs more participants than this
+vignette has. <code>r_contaminated()</code> generates them with the
+truth attached, and the ground-truth article on the package website (<a href="https://www.gfrischkorn.org/rtprep/articles/ground-truth.html" class="uri">https://www.gfrischkorn.org/rtprep/articles/ground-truth.html</a>)
+runs that check on data matched to a task of your own.</p>
+</div>
+<div id="comparing-rules" class="section level2">
+<h2>Comparing rules</h2>
+<p>Because the rules share one return shape, comparing them is one call.
+<code>screen_compare()</code> applies every rule in a list and reports
+how much each removed, how often each pair agrees, and how much their
+excluded sets overlap.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>cmp <span class="ot">&lt;-</span> <span class="fu">screen_compare</span>(</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  rt_example<span class="sc">$</span>rt,</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>  <span class="fu">list</span>(</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>    <span class="at">cutoff =</span> <span class="fu">rule_cutoff</span>(<span class="fl">0.18</span>, <span class="dv">3</span>),</span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>    <span class="at">sd =</span> <span class="fu">rule_sd</span>(<span class="fl">2.5</span>),</span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>    <span class="at">mad =</span> <span class="fu">rule_mad</span>(<span class="fl">2.5</span>),</span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a>    <span class="at">recursive =</span> <span class="fu">rule_recursive</span>(<span class="st">&quot;modified&quot;</span>),</span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a>    <span class="at">mixture =</span> <span class="fu">rule_mixture</span>(<span class="st">&quot;lognormal&quot;</span>)</span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a>  ),</span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a>  <span class="at">.by =</span> <span class="fu">list</span>(rt_example<span class="sc">$</span>id, rt_example<span class="sc">$</span>condition)</span>
+<span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a>)</span>
+<span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a>cmp</span>
+<span id="cb11-13"><a href="#cb11-13" tabindex="-1"></a><span class="co">#&gt; &lt;rtprep comparison&gt; 800 trials, 5 rules</span></span>
+<span id="cb11-14"><a href="#cb11-14" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb11-15"><a href="#cb11-15" tabindex="-1"></a><span class="co">#&gt;   cutoff                       dropped   0.0%</span></span>
+<span id="cb11-16"><a href="#cb11-16" tabindex="-1"></a><span class="co">#&gt;   sd                           dropped   3.2%</span></span>
+<span id="cb11-17"><a href="#cb11-17" tabindex="-1"></a><span class="co">#&gt;   mad                          dropped  11.4%</span></span>
+<span id="cb11-18"><a href="#cb11-18" tabindex="-1"></a><span class="co">#&gt;   recursive                    dropped   4.1%</span></span>
+<span id="cb11-19"><a href="#cb11-19" tabindex="-1"></a><span class="co">#&gt;   mixture                      dropped   4.0%</span></span>
+<span id="cb11-20"><a href="#cb11-20" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb11-21"><a href="#cb11-21" tabindex="-1"></a><span class="co">#&gt;   least agreement: cutoff vs mad, 88.6% of decisions (Jaccard 0.00)</span></span>
+<span id="cb11-22"><a href="#cb11-22" tabindex="-1"></a>cmp<span class="sc">$</span>agreement</span>
+<span id="cb11-23"><a href="#cb11-23" tabindex="-1"></a><span class="co">#&gt;       rule_x    rule_y   agree   jaccard n_only_x n_only_y n_both</span></span>
+<span id="cb11-24"><a href="#cb11-24" tabindex="-1"></a><span class="co">#&gt; 1     cutoff        sd 0.96750 0.0000000        0       26      0</span></span>
+<span id="cb11-25"><a href="#cb11-25" tabindex="-1"></a><span class="co">#&gt; 2     cutoff       mad 0.88625 0.0000000        0       91      0</span></span>
+<span id="cb11-26"><a href="#cb11-26" tabindex="-1"></a><span class="co">#&gt; 3     cutoff recursive 0.95875 0.0000000        0       33      0</span></span>
+<span id="cb11-27"><a href="#cb11-27" tabindex="-1"></a><span class="co">#&gt; 4     cutoff   mixture 0.96000 0.0000000        0       32      0</span></span>
+<span id="cb11-28"><a href="#cb11-28" tabindex="-1"></a><span class="co">#&gt; 5         sd       mad 0.91875 0.2857143        0       65     26</span></span>
+<span id="cb11-29"><a href="#cb11-29" tabindex="-1"></a><span class="co">#&gt; 6         sd recursive 0.99125 0.7878788        0        7     26</span></span>
+<span id="cb11-30"><a href="#cb11-30" tabindex="-1"></a><span class="co">#&gt; 7         sd   mixture 0.99000 0.7575758        1        7     25</span></span>
+<span id="cb11-31"><a href="#cb11-31" tabindex="-1"></a><span class="co">#&gt; 8        mad recursive 0.92750 0.3626374       58        0     33</span></span>
+<span id="cb11-32"><a href="#cb11-32" tabindex="-1"></a><span class="co">#&gt; 9        mad   mixture 0.92625 0.3516484       59        0     32</span></span>
+<span id="cb11-33"><a href="#cb11-33" tabindex="-1"></a><span class="co">#&gt; 10 recursive   mixture 0.99875 0.9696970        1        0     32</span></span></code></pre></div>
+<p>Agreement and the Jaccard overlap answer different questions, and
+diverge exactly where it matters: two rules that each drop 2% of trials
+and never the same ones agree on 96% of decisions and overlap not at
+all.</p>
+</div>
+<div id="checking-the-exclusions" class="section level2">
+<h2>Checking the exclusions</h2>
+<p>One more check applies to real data, where the truth is not
+available. If the fast trials a rule removed were guesses, their
+accuracy should be at chance. <code>check_guessing()</code> tests that
+with a Beta-Binomial Bayes factor. The ±2.5 SD criterion removed no fast
+trial at all in this data set, so there is nothing for it to test there;
+an absolute cutoff at 350 ms does remove some:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>rt_example <span class="sc">|&gt;</span></span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">rt_screen</span>(rt, <span class="fu">rule_cutoff</span>(<span class="fl">0.35</span>, <span class="dv">3</span>)), <span class="at">.by =</span> <span class="fu">c</span>(id, condition)) <span class="sc">|&gt;</span></span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>  <span class="fu">reframe</span>(<span class="fu">check_guessing</span>(.keep, rt, response), <span class="at">.by =</span> id) <span class="sc">|&gt;</span></span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>  <span class="fu">select</span>(id, n_tested, prop_upper, bf_01, bf_evidence)</span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="co">#&gt;   id n_tested prop_upper bf_01            bf_evidence</span></span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">#&gt; 1 p1        4        0.5 1.875 anecdotal_for_guessing</span></span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co">#&gt; 2 p2        5        0.6 1.875 anecdotal_for_guessing</span></span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt; 3 p3        5        0.4 1.875 anecdotal_for_guessing</span></span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt; 4 p4        5        0.6 1.875 anecdotal_for_guessing</span></span></code></pre></div>
+<p>Four or five tested trials per participant give anecdotal evidence at
+best, and that is the honest reading: the check needs a rule that
+removes fast trials, and enough of them, before it can say anything.
+Where <code>n_tested</code> is zero the test is silent, which is itself
+informative about the rule.</p>
+</div>
+<div id="reporting-what-you-did" class="section level2">
+<h2>Reporting what you did</h2>
+<p>A preprocessing step is part of the analysis, and a reader cannot
+repeat it from “outliers were removed”. Four things pin it down: which
+rule and at which setting, the grouping the criterion was computed
+within, how much it removed, and whether error trials went through the
+screen with the correct ones. All four are in the objects the code
+already produced, so none of them has to be typed from memory.</p>
+<p>The rule and its setting print themselves, and the per-cell counts
+come from <code>screen_fits()</code>:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>rule <span class="ot">&lt;-</span> <span class="fu">rule_sd</span>(<span class="fl">2.5</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>rule</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="co">#&gt; &lt;rtprep rule&gt; sd(2.5, mean, sd) </span></span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="co">#&gt;  Exclude trials more than 2.5 x sd from the mean, computed per group.</span></span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>fits <span class="ot">&lt;-</span> rt_example <span class="sc">|&gt;</span></span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a>  <span class="fu">reframe</span>(<span class="fu">screen_fits</span>(rt, rule), <span class="at">.by =</span> <span class="fu">c</span>(id, condition))</span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a></span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a>fits <span class="sc">|&gt;</span></span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a>    <span class="at">cells =</span> <span class="fu">n</span>(),</span>
+<span id="cb13-12"><a href="#cb13-12" tabindex="-1"></a>    <span class="at">trials =</span> <span class="fu">sum</span>(n_trials),</span>
+<span id="cb13-13"><a href="#cb13-13" tabindex="-1"></a>    <span class="at">dropped =</span> <span class="fu">sum</span>(n_dropped),</span>
+<span id="cb13-14"><a href="#cb13-14" tabindex="-1"></a>    <span class="at">prop =</span> <span class="fu">sum</span>(n_dropped) <span class="sc">/</span> <span class="fu">sum</span>(n_trials),</span>
+<span id="cb13-15"><a href="#cb13-15" tabindex="-1"></a>    <span class="at">lowest_cell =</span> <span class="fu">min</span>(prop_dropped),</span>
+<span id="cb13-16"><a href="#cb13-16" tabindex="-1"></a>    <span class="at">highest_cell =</span> <span class="fu">max</span>(prop_dropped)</span>
+<span id="cb13-17"><a href="#cb13-17" tabindex="-1"></a>  )</span>
+<span id="cb13-18"><a href="#cb13-18" tabindex="-1"></a><span class="co">#&gt;   cells trials dropped   prop lowest_cell highest_cell</span></span>
+<span id="cb13-19"><a href="#cb13-19" tabindex="-1"></a><span class="co">#&gt; 1     8    800      26 0.0325        0.02         0.05</span></span></code></pre></div>
+<p>Report the range across cells as well as the total. A criterion that
+removes 3.2% overall can be removing much more from one participant than
+another, and that spread is the thing this package exists to make
+visible.</p>
+<p>The reasons say what the rule actually caught, which is worth
+checking before describing it:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>rt_example <span class="sc">|&gt;</span></span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">rt_screen</span>(rt, rule), <span class="at">.by =</span> <span class="fu">c</span>(id, condition)) <span class="sc">|&gt;</span></span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>  <span class="fu">count</span>(.rule, .reason)</span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a><span class="co">#&gt;               .rule  .reason   n</span></span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a><span class="co">#&gt; 1 sd(2.5, mean, sd) too_slow  26</span></span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a><span class="co">#&gt; 2 sd(2.5, mean, sd)     &lt;NA&gt; 774</span></span></code></pre></div>
+<p>Which gives a Methods sentence that can be written from the output
+rather than around it. <code>report_screening()</code> writes it:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>scr <span class="ot">&lt;-</span> <span class="fu">rt_screen</span>(</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>  rt_example<span class="sc">$</span>rt, rule,</span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>  <span class="at">.by =</span> <span class="fu">list</span>(<span class="at">participant =</span> rt_example<span class="sc">$</span>id, <span class="at">condition =</span> rt_example<span class="sc">$</span>condition)</span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a>)</span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a><span class="fu">report_screening</span>(scr)</span>
+<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a><span class="co">#&gt; Response times were screened with a criterion of 2.5 standard</span></span>
+<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a><span class="co">#&gt; deviations around the mean, computed separately within each combination</span></span>
+<span id="cb15-9"><a href="#cb15-9" tabindex="-1"></a><span class="co">#&gt; of participant and condition (8 cells). This removed 26 of the 800</span></span>
+<span id="cb15-10"><a href="#cb15-10" tabindex="-1"></a><span class="co">#&gt; trials it screened (3.2%), between 2% and 5% per cell. All the</span></span>
+<span id="cb15-11"><a href="#cb15-11" tabindex="-1"></a><span class="co">#&gt; exclusions were slow trials. The criterion did not read accuracy, so</span></span>
+<span id="cb15-12"><a href="#cb15-12" tabindex="-1"></a><span class="co">#&gt; error trials passed through the screen on their response times alone.</span></span>
+<span id="cb15-13"><a href="#cb15-13" tabindex="-1"></a><span class="co">#&gt; The criterion is described by Miller (1991).</span></span>
+<span id="cb15-14"><a href="#cb15-14" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb15-15"><a href="#cb15-15" tabindex="-1"></a><span class="co">#&gt; [72 words; 1 reference; toBibtex(x) for BibTeX]</span></span></code></pre></div>
+<p>Nothing in that paragraph was typed from memory, which is the point
+of generating it. Edit the rule above and the sentence follows; write
+the sentence by hand and it goes stale the first time the rule changes,
+with no warning and nothing to catch it.</p>
+<p>The numbers it quotes stay reachable, for a sentence that has to be
+written differently:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>rep <span class="ot">&lt;-</span> <span class="fu">report_screening</span>(scr)</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a><span class="fu">c</span>(<span class="at">excluded =</span> rep<span class="sc">$</span>n_excluded, <span class="at">screened =</span> rep<span class="sc">$</span>n_screened, <span class="at">missing =</span> rep<span class="sc">$</span>n_missing)</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a><span class="co">#&gt; excluded screened  missing </span></span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a><span class="co">#&gt;       26      800        0</span></span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a>rep<span class="sc">$</span>cells</span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a><span class="co">#&gt;   n fitted  min  max</span></span>
+<span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a><span class="co">#&gt; 1 8      8 0.02 0.05</span></span></code></pre></div>
+<p>Note which denominator the percentage uses: the trials the criterion
+actually saw. <code>rt_example</code> has no missing response times, so
+here it is every trial. Where there are some, they never reached the
+criterion, and counting them among its exclusions would overstate what
+the rule did, so they get a sentence of their own instead.</p>
+<p>The clause about accuracy is the one most often left out and the one
+that most often changes the answer. The criterion here never looked at
+<code>response</code>, so error trials passed through it on their
+response times alone; a rule that does read accuracy, such as
+<code>rule_ewma()</code> or
+<code>rule_mixture(use_accuracy = TRUE)</code>, makes the screen and the
+dependent variable share information, and
+<code>report_screening()</code> says so without being asked.</p>
+</div>
+<div id="where-to-go-next" class="section level2">
+<h2>Where to go next</h2>
+<p><code>?rules</code> documents every rule with the reference it
+implements and the columns it adds to the fits table, and
+<code>?rules_compose</code> covers <code>rule_all()</code>,
+<code>rule_any()</code> and <code>rule_then()</code>, which combine
+them. No single conventional rule reaches both ends of the distribution,
+so combining a spread criterion with an accuracy control chart is often
+better than tuning either. <code>?rt_summary</code> covers the robust,
+trimmed and mixture aggregation routes, <code>?adjust_accuracy</code>
+the accuracy correction that goes with the mixture route, and
+<code>?r_contaminated</code> the three contaminant processes and how to
+match the generator to a task of your own. <code>?rule_oracle</code>
+removes exactly the labelled contaminants, which is the ceiling any real
+rule is read against.</p>
+<p><code>?rtprep-glossary</code> defines the terms the rest of the
+documentation assumes. <code>rule_custom()</code> turns a function of
+your own into a rule in one call, and <code>?extending</code> gives the
+full contract: what the function receives, and what it has to
+return.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
