@@ -56,7 +56,7 @@ screened |>
 ## ----estimate-----------------------------------------------------------------
 estimates <- clean |>
   reframe(rt_summary(rt, response), .by = c(id, condition)) |>
-  mutate(ez_ddm(mean_rt, var_rt, n_upper / n_trials, n_trials))
+  mutate(ez_ddm(mean_rt, var_rt, n_trials = n_trials, n_upper = n_upper))
 
 estimates |>
   select(id, condition, n_trials, drift, bound, ndt)
@@ -67,7 +67,7 @@ truth <- rt_example |>
 
 no_screen <- rt_example |>
   reframe(rt_summary(rt, response), .by = c(id, condition)) |>
-  mutate(ez_ddm(mean_rt, var_rt, n_upper / n_trials, n_trials)) |>
+  mutate(ez_ddm(mean_rt, var_rt, n_trials = n_trials, n_upper = n_upper)) |>
   select(id, condition, drift_none = drift)
 
 estimates |>
@@ -123,6 +123,12 @@ fits |>
 rt_example |>
   mutate(rt_screen(rt, rule), .by = c(id, condition)) |>
   count(.rule, .reason)
+
+## ----reporting-counts---------------------------------------------------------
+rt_example |>
+  mutate(rt_screen(rt, rule), .by = c(id, condition)) |>
+  reframe(screen_counts(.keep, .reason), .by = c(id, condition)) |>
+  head()
 
 ## ----reporting-paragraph------------------------------------------------------
 scr <- rt_screen(

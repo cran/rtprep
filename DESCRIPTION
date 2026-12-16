@@ -1,6 +1,6 @@
 Package: rtprep
 Title: Screening, Trimming, and Aggregating Response Time Data
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: 
     person("Gidon T.", "Frischkorn", , "gfrischkorn@icloud.com",
            role = c("aut", "cre", "cph"),
@@ -25,21 +25,23 @@ License: GPL (>= 2)
 Encoding: UTF-8
 Depends: R (>= 4.1.0)
 Imports: graphics, stats, utils
-Suggests: testthat (>= 3.0.0), bmm, trimr, rtdists, SimDesign, dplyr,
-        tibble, ggplot2, knitr, rmarkdown, spelling, withr
+Suggests: testthat (>= 3.0.0), bmm, broom, trimr, rtdists, SimDesign,
+        data.table, dplyr (>= 1.1.0), tibble, ggplot2, generics, knitr,
+        lme4, report, rmarkdown, spelling, withr
 Config/testthat/edition: 3
 URL: https://github.com/GidonFrischkorn/rtprep,
         https://www.gfrischkorn.org/rtprep/
 BugReports: https://github.com/GidonFrischkorn/rtprep/issues
-Config/Needs/website: rmarkdown, ggplot2, dplyr, tidyr
+Config/Needs/website: rmarkdown, ggplot2, dplyr, tidyr, performance,
+        datawizard, trimr, report, generics, lme4, brms, data.table
 VignetteBuilder: knitr
 LazyData: true
 Language: en-GB
-RoxygenNote: 7.3.3
+Config/roxygen2/version: 8.1.2
 NeedsCompilation: no
-Packaged: 2026-09-24 12:28:20 UTC; gidonfrischkorn
+Packaged: 2026-12-16 19:38:50 UTC; gidonfrischkorn
 Author: Gidon T. Frischkorn [aut, cre, cph] (ORCID:
     <https://orcid.org/0000-0002-5055-9764>)
 Maintainer: Gidon T. Frischkorn <gfrischkorn@icloud.com>
 Repository: CRAN
-Date/Publication: 2026-10-05 16:30:02 UTC
+Date/Publication: 2026-12-16 20:30:02 UTC

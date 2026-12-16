@@ -116,7 +116,7 @@ test_that("no fast exclusions gives an empty row rather than an error", {
 test_that("a chance rate other than one half moves the answer", {
   # a four-alternative task guesses correctly a quarter of the time, so fast
   # trials at 25% accuracy are evidence FOR guessing there and against it at 0.5
-  set.seed(107)
+  withr::local_seed(107)
   rt <- c(runif(60, 0.12, 0.24), stats::rgamma(140, 5, 10) + 0.35)
   response <- c(rbinom(60, 1, 0.25), rbinom(140, 1, 0.88))
   keep <- rt >= 0.30
@@ -161,15 +161,6 @@ test_that("credible_mass widens the interval as asked", {
   )
 })
 
-test_that("the Jeffreys categories are cut where they claim", {
-  expect_equal(.categorise_bf(11), "strong_for_guessing")
-  expect_equal(.categorise_bf(5), "moderate_for_guessing")
-  expect_equal(.categorise_bf(2), "anecdotal_for_guessing")
-  expect_equal(.categorise_bf(0.5), "anecdotal_against_guessing")
-  expect_equal(.categorise_bf(0.2), "moderate_against_guessing")
-  expect_equal(.categorise_bf(0.05), "strong_against_guessing")
-})
-
 test_that("check_guessing() rejects malformed input", {
   d <- guessing_fixture()
   expect_error(check_guessing(d$rt, d$rt, d$response), "logical vector")
@@ -196,9 +187,45 @@ test_that("check_guessing() rejects malformed input", {
   )
 })
 
+test_that("a trial without a response is neither tested nor counted", {
+  # ten excluded fast trials: five without a response, then five errors
+  keep <- rep(FALSE, 10)
+  rt <- rep(c(0.1, 0.2), each = 5)
+  out <- check_guessing(keep, rt, c(rep(NA, 5), rep(0, 5)),
+    threshold_type = "absolute", rt_threshold = 0.5
+  )
+
+  expect_equal(out$n_tested, 5L)
+  expect_equal(out$prop_upper, 0)
+  # five errors on the uniform prior give Beta(1, 6), whose density at one
+  # half is 6 * 0.5^5; the prior's density there is 1
+  expect_equal(out$posterior_alpha, 1)
+  expect_equal(out$posterior_beta, 6)
+  expect_equal(out$bf_01, 6 * 0.5^5)
+  expect_equal(out$mean_rt_tested, 0.2)
+
+  labelled <- check_guessing(
+    keep, rt, c(rep(NA, 5), "correct", "correct", rep("error", 3)),
+    threshold_type = "absolute", rt_threshold = 0.5
+  )
+  expect_equal(labelled$n_tested, 5L)
+  expect_equal(labelled$prop_upper, 2 / 5)
+})
+
+test_that("fast exclusions that all lack a response give the empty row", {
+  out <- check_guessing(rep(FALSE, 4), rep(0.2, 4), rep(NA_real_, 4),
+    threshold_type = "absolute", rt_threshold = 0.5
+  )
+
+  expect_equal(out$n_tested, 0L)
+  expect_true(is.na(out$bf_01))
+  expect_true(is.na(out$prop_upper))
+  expect_true(is.na(out$mean_rt_tested))
+})
+
 test_that("a screening rule's output drops straight in", {
   # the argument is `keep`, not a contaminant flag, so no negation is needed
-  set.seed(109)
+  withr::local_seed(109)
   rt <- c(runif(30, 0.10, 0.20), stats::rgamma(170, 5, 10) + 0.35)
   response <- c(rbinom(30, 1, 0.5), rbinom(170, 1, 0.9))
 
@@ -239,7 +266,7 @@ test_that("check_guessing() matches bmm::validate_fast_guesses()", {
   }
 })
 
-test_that(".categorise_bf() names every band of the Jeffreys scale", {
+test_that("a Bayes factor is named by its Jeffreys band", {
   bands <- c(
     "strong_for_guessing", "moderate_for_guessing", "anecdotal_for_guessing",
     "anecdotal_against_guessing", "moderate_against_guessing",
@@ -253,4 +280,25 @@ test_that(".categorise_bf() names every band of the Jeffreys scale", {
   expect_equal(.categorise_bf(1), "anecdotal_against_guessing")
   expect_equal(.categorise_bf(1 / 3), "moderate_against_guessing")
   expect_equal(.categorise_bf(1 / 10), "strong_against_guessing")
+})
+
+test_that("check_guessing() validates rt like the other entry points", {
+  keep <- c(FALSE, FALSE, TRUE, TRUE)
+  response <- c(1, 0, 1, 1)
+  rt <- c(0.2, 0.25, 0.5, 0.6)
+  expect_s3_class(check_guessing(keep, rt, response), "data.frame")
+
+  expect_error(
+    check_guessing(keep, as.character(rt), response), "'rt' must be a numeric"
+  )
+  expect_error(check_guessing(keep, c(-0.2, rt[-1]), response), "Non-positive")
+  expect_error(check_guessing(keep, c(Inf, rt[-1]), response), "Infinite")
+  expect_warning(
+    check_guessing(keep, rt * 1000, response, threshold_type = "absolute"),
+    "milliseconds"
+  )
+  # a missing response time stays a missing trial
+  expect_s3_class(
+    check_guessing(keep, c(NA, rt[-1]), response), "data.frame"
+  )
 })
